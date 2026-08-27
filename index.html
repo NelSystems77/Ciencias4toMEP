@@ -2,731 +2,683 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E2A35">
-<title>Estación Científica · Ciencias 4to grado</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>La Ruta de la Biodiversidad — Grand Line Ciencias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#EAF4F4; --bg-soft:#F7FBFB; --surface:#FFFFFF; --line:rgba(14,42,53,.10);
-  --ink:#0E2A35; --ink-dim:#5C7C82;
-  --t1:#2E86AB; --t1-soft:#E3F0F7;
-  --t2:#1FAE6E; --t2-soft:#E1F6EC;
-  --t3:#E8702A; --t3-soft:#FCE9DA;
-  --good:#1FAE6E; --bad:#E2483D; --gold:#F5B729;
-  --radius:18px;
-}
-*{box-sizing:border-box; margin:0; padding:0;}
-html,body{height:100%;}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  background:var(--bg); color:var(--ink);
-  -webkit-font-smoothing:antialiased;
-}
-.font-display{font-family:'Avenir Next','Century Gothic',-apple-system,sans-serif; font-weight:800; letter-spacing:-0.02em;}
-.font-mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;}
+  :root{
+    --navy:#0a2540;
+    --navy-deep:#061a30;
+    --wave:#12406b;
+    --seafoam:#4fa5a6;
+    --parchment:#f1e3c6;
+    --parchment-dark:#e0cba0;
+    --parchment-line:#c9ad78;
+    --gold:#d9a441;
+    --gold-bright:#f0c25f;
+    --scarlet:#c1272d;
+    --scarlet-dark:#8f1b20;
+    --ink:#2b2013;
+    --ink-soft:#5a4a30;
+    --ok:#3a8f5a;
+    --bad:#c1272d;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:'Baloo 2', sans-serif;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(79,165,166,.25), transparent 55%),
+      radial-gradient(ellipse at 80% 100%, rgba(193,39,45,.12), transparent 50%),
+      linear-gradient(180deg, var(--navy-deep), var(--navy) 40%, var(--wave) 100%);
+    color:var(--parchment);
+    min-height:100%;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{ font-family:'Pirata One', cursive; letter-spacing:.5px; }
+  button{font-family:inherit;}
+  .screen{ display:none; min-height:100vh; width:100%; }
+  .screen.active{ display:flex; flex-direction:column; }
+  /* ---------- waves deco ---------- */
+  .waves{ position:fixed; left:0; right:0; bottom:0; height:120px; pointer-events:none; opacity:.5; z-index:0; }
+  .waves svg{ width:200%; height:100%; animation:drift 18s linear infinite; }
+  @keyframes drift{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .waves svg{animation:none;} }
 
-#app-frame{
-  max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh;
-  background:var(--bg); position:relative; overflow:hidden;
-  display:flex; flex-direction:column;
-}
-@media (min-width:540px){
-  body{display:flex; align-items:center; justify-content:center; min-height:100vh; background:#0E2A35;}
-  #app-frame{min-height:92vh; height:92vh; border-radius:32px; box-shadow:0 30px 80px rgba(0,0,0,.4); border:8px solid #0E2A35;}
-}
+  /* ---------- SPLASH ---------- */
+  #splash{ align-items:center; justify-content:center; text-align:center; padding:32px 20px; position:relative; z-index:1;}
+  .jolly-roger{ font-size:64px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)); animation:float 4s ease-in-out infinite; }
+  @keyframes float{ 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-10px) rotate(2deg);} }
+  #splash h1{ font-size:clamp(32px,8vw,54px); margin:14px 0 4px; color:var(--gold-bright); text-shadow:0 3px 0 rgba(0,0,0,.4); }
+  #splash .sub{ color:var(--parchment-dark); font-size:15px; max-width:420px; margin:0 auto 22px; line-height:1.5; }
+  .flag-line{ display:flex; gap:8px; justify-content:center; margin-bottom:26px; flex-wrap:wrap; }
+  .flag-line span{ background:rgba(255,255,255,.08); border:1px solid rgba(217,164,65,.4); padding:6px 12px; border-radius:20px; font-size:12.5px; color:var(--parchment); }
+  .btn-primary{
+    background:linear-gradient(180deg, var(--scarlet), var(--scarlet-dark));
+    color:#fff; border:2px solid rgba(255,255,255,.25);
+    padding:15px 34px; border-radius:14px; font-size:20px; font-family:'Pirata One',cursive;
+    letter-spacing:1px; cursor:pointer; box-shadow:var(--shadow); transition:transform .15s ease;
+  }
+  .btn-primary:active{ transform:scale(.96); }
+  .btn-ghost{
+    background:transparent; border:2px solid var(--gold); color:var(--gold-bright);
+    padding:10px 22px; border-radius:12px; font-size:15px; font-weight:700; cursor:pointer; margin-top:14px;
+  }
 
-.view{position:absolute; inset:0; display:flex; flex-direction:column; opacity:0; pointer-events:none; transition:opacity .25s ease; background:var(--bg);}
-.view.active{opacity:1; pointer-events:auto; position:relative; flex:1;}
-#app-frame{position:relative;}
-.view-stack{position:relative; flex:1; min-height:0;}
-.view-stack .view{position:absolute;}
+  /* ---------- MAP ---------- */
+  #mapScreen{ position:relative; z-index:1; }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:rgba(6,26,48,.55); backdrop-filter:blur(4px); position:sticky; top:0; z-index:5; border-bottom:1px solid rgba(217,164,65,.3);}
+  .topbar h2{ margin:0; font-size:20px; color:var(--gold-bright); }
+  .berries{ display:flex; align-items:center; gap:6px; background:rgba(0,0,0,.25); padding:6px 12px; border-radius:20px; font-weight:700; font-size:14px; border:1px solid rgba(217,164,65,.4);}
+  .map-wrap{ flex:1; padding:20px 14px 60px; max-width:520px; margin:0 auto; width:100%; }
+  .map-intro{ text-align:center; font-size:13.5px; color:var(--parchment-dark); margin-bottom:18px; line-height:1.5; }
+  .route{ position:relative; display:flex; flex-direction:column; gap:0; }
+  .route::before{
+    content:""; position:absolute; left:34px; top:20px; bottom:20px; width:4px;
+    background:repeating-linear-gradient(180deg, var(--gold) 0 8px, transparent 8px 16px);
+    opacity:.7;
+  }
+  .island-node{ display:flex; align-items:center; gap:16px; padding:16px 6px; position:relative; z-index:1; cursor:pointer; }
+  .island-node.locked{ cursor:not-allowed; opacity:.55; }
+  .island-badge{
+    flex-shrink:0; width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:32px; background:radial-gradient(circle at 30% 30%, var(--parchment), var(--parchment-dark));
+    border:3px solid var(--gold); box-shadow:0 6px 14px rgba(0,0,0,.4); position:relative;
+  }
+  .island-node.locked .island-badge{ background:radial-gradient(circle at 30% 30%, #555, #333); border-color:#666; filter:grayscale(1); }
+  .island-badge .check{ position:absolute; bottom:-6px; right:-6px; background:var(--ok); color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; border:2px solid var(--navy); }
+  .island-info{ flex:1; }
+  .island-info h3{ margin:0 0 3px; font-size:19px; color:var(--gold-bright); }
+  .island-info p{ margin:0; font-size:12.5px; color:var(--parchment-dark); }
+  .island-info .prog{ margin-top:6px; height:6px; background:rgba(255,255,255,.12); border-radius:4px; overflow:hidden; }
+  .island-info .prog i{ display:block; height:100%; background:linear-gradient(90deg, var(--seafoam), var(--gold)); width:0%; }
+  .ship-marker{ position:absolute; left:22px; font-size:26px; transition:top .6s ease; z-index:2; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
 
-/* ===== Top bar shared ===== */
-.topbar{
-  display:flex; align-items:center; gap:10px; padding:16px 18px 10px;
-  flex-shrink:0;
-}
-.icon-btn{
-  width:38px; height:38px; border-radius:12px; border:none; background:var(--surface);
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-  box-shadow:0 1px 0 var(--line); color:var(--ink);
-}
-.icon-btn:active{transform:scale(.94);}
+  /* ---------- ISLAND OVERLAY ---------- */
+  #islandOverlay{ position:fixed; inset:0; background:linear-gradient(180deg, var(--navy-deep), var(--wave)); z-index:20; display:none; flex-direction:column; }
+  #islandOverlay.active{ display:flex; }
+  .isl-header{ display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid rgba(217,164,65,.3); background:rgba(0,0,0,.2); }
+  .isl-header .back{ background:none; border:1px solid var(--gold); color:var(--gold-bright); border-radius:10px; padding:7px 12px; font-size:14px; cursor:pointer; }
+  .isl-header h2{ margin:0; font-size:19px; color:var(--gold-bright); flex:1; }
+  .isl-body{ flex:1; overflow-y:auto; padding:18px 16px 30px; max-width:560px; margin:0 auto; width:100%; }
+  .qcounter{ font-size:12.5px; color:var(--parchment-dark); text-align:center; margin-bottom:10px; }
+  .card{
+    background: linear-gradient(180deg, var(--parchment), var(--parchment-dark));
+    color:var(--ink); border-radius:16px; padding:20px 18px; box-shadow:var(--shadow);
+    border:1px solid var(--parchment-line); position:relative;
+  }
+  .card::before{ content:"✦"; position:absolute; top:10px; right:14px; color:var(--gold); opacity:.5; font-size:14px; }
+  .card .prompt{ font-size:16.5px; font-weight:700; line-height:1.4; margin-bottom:14px; }
+  .card .context{ font-size:13.5px; color:var(--ink-soft); background:rgba(0,0,0,.05); border-left:3px solid var(--gold); padding:10px 12px; border-radius:8px; margin-bottom:14px; line-height:1.5; }
+  .opt{
+    display:block; width:100%; text-align:left; background:#fff; border:2px solid var(--parchment-line);
+    color:var(--ink); padding:12px 14px; border-radius:12px; margin-bottom:10px; font-size:15px; cursor:pointer;
+    font-family:'Baloo 2',sans-serif; font-weight:600; transition:transform .1s ease, border-color .15s ease;
+  }
+  .opt:active{ transform:scale(.98); }
+  .opt.selected{ border-color:var(--seafoam); background:#eaf6f6; }
+  .opt.correct{ border-color:var(--ok); background:#e3f5e8; }
+  .opt.incorrect{ border-color:var(--bad); background:#fbe6e6; }
+  .opt:disabled{ cursor:default; }
+  .classify-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:2px solid var(--parchment-line); border-radius:12px; padding:10px 12px; margin-bottom:10px;}
+  .classify-row .term{ font-weight:700; font-size:15px; }
+  .classify-btns{ display:flex; gap:6px; }
+  .classify-btns button{ border:2px solid var(--parchment-line); background:#fff; border-radius:9px; padding:7px 10px; font-size:12.5px; font-weight:700; cursor:pointer; color:var(--ink-soft); }
+  .classify-btns button.chosen-ok{ background:var(--ok); border-color:var(--ok); color:#fff; }
+  .classify-btns button.chosen-bad{ background:var(--bad); border-color:var(--bad); color:#fff; }
+  textarea.opentext{ width:100%; min-height:100px; border-radius:12px; border:2px solid var(--parchment-line); padding:12px; font-family:inherit; font-size:14.5px; resize:vertical; color:var(--ink); }
+  .feedback{ margin-top:12px; font-size:13.5px; font-weight:700; border-radius:10px; padding:10px 12px; display:none; }
+  .feedback.show{ display:block; }
+  .feedback.ok{ background:#e3f5e8; color:var(--ok); }
+  .feedback.bad{ background:#fbe6e6; color:var(--bad); }
+  .actions{ display:flex; gap:10px; margin-top:16px; }
+  .btn-check{ flex:1; background:linear-gradient(180deg, var(--seafoam), #366f70); color:#fff; border:none; border-radius:12px; padding:13px; font-weight:800; font-size:15px; cursor:pointer; }
+  .btn-check:disabled{ opacity:.5; }
+  .btn-next{ flex:1; background:linear-gradient(180deg, var(--gold-bright), var(--gold)); color:#3a2a08; border:none; border-radius:12px; padding:13px; font-weight:800; font-size:15px; cursor:pointer; display:none; }
+  .btn-next.show{ display:block; }
+  .shake{ animation:shake .4s; }
+  @keyframes shake{ 10%,90%{transform:translateX(-2px);} 20%,80%{transform:translateX(4px);} 30%,50%,70%{transform:translateX(-8px);} 40%,60%{transform:translateX(8px);} }
 
-/* ===== HOME ===== */
-.home-scroll{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:6px 18px 28px;}
-.hero{padding:6px 2px 18px;}
-.hero-eyebrow{
-  font-family:'SFMono-Regular',Consolas,monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--t1); font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:6px;
-}
-.hero h1{font-size:26px; line-height:1.15; font-weight:800; letter-spacing:-0.02em; margin-bottom:6px;}
-.hero p{color:var(--ink-dim); font-size:14px; line-height:1.5;}
+  /* ---------- FINALE ---------- */
+  #finale{ align-items:center; justify-content:center; text-align:center; padding:30px 20px; position:relative; z-index:1;}
+  #finale .chest{ font-size:80px; animation:pop .6s ease; }
+  @keyframes pop{ 0%{transform:scale(.4); opacity:0;} 70%{transform:scale(1.1);} 100%{transform:scale(1); opacity:1;} }
+  #finale h1{ font-size:clamp(28px,7vw,44px); color:var(--gold-bright); margin:10px 0 6px; }
+  #finale p{ color:var(--parchment-dark); max-width:420px; }
+  .berry-total{ font-size:34px; font-weight:800; color:var(--gold-bright); margin:12px 0; font-family:'Pirata One',cursive; }
 
-.beaker-wrap{
-  display:flex; align-items:center; gap:14px; background:var(--surface); border-radius:var(--radius);
-  padding:14px 16px; margin:16px 0 20px; box-shadow:0 1px 0 var(--line); border:1px solid var(--line);
-}
-.beaker-svg{flex-shrink:0;}
-.beaker-text{flex:1;}
-.beaker-text .label{font-size:12px; color:var(--ink-dim); margin-bottom:2px;}
-.beaker-text .value{font-family:'SFMono-Regular',Consolas,monospace; font-size:20px; font-weight:700;}
-
-.modulo-card{
-  display:flex; align-items:center; gap:14px; background:var(--surface); border-radius:var(--radius);
-  padding:16px; margin-bottom:12px; border:1px solid var(--line); cursor:pointer;
-  text-align:left; width:100%; transition:transform .12s ease;
-}
-.modulo-card:active{transform:scale(.98);}
-.modulo-icon{
-  width:52px; height:52px; border-radius:14px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-}
-.modulo-info{flex:1; min-width:0;}
-.modulo-info .name{font-weight:700; font-size:15.5px; margin-bottom:2px;}
-.modulo-info .sub{font-size:12.5px; color:var(--ink-dim);}
-.modulo-meta{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;}
-.badge-dot{
-  width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-  background:var(--bg-soft); border:1.5px solid var(--line);
-}
-.badge-dot.done{background:var(--gold); border-color:var(--gold);}
-.score-chip{font-family:'SFMono-Regular',Consolas,monospace; font-size:11px; color:var(--ink-dim);}
-
-.help-card{
-  margin-top:8px; background:var(--t3-soft); border:1.5px solid var(--t3); border-radius:var(--radius);
-  padding:16px; cursor:pointer;
-}
-.help-card .htitle{display:flex; align-items:center; gap:8px; font-weight:800; font-size:14.5px; color:#9C4A14; margin-bottom:6px;}
-.help-card p{font-size:12.5px; color:#7A3A10; line-height:1.5;}
-
-.section-label{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim); font-weight:700; margin:18px 0 10px;}
-
-/* ===== STUDY ===== */
-.study-progress{height:5px; background:var(--line); border-radius:3px; margin:0 18px; display:flex; gap:3px; overflow:hidden; flex-shrink:0;}
-.study-progress span{flex:1; background:var(--line); border-radius:3px; transition:background .2s;}
-.study-progress span.on{background:var(--accent-color,var(--t1));}
-.study-deck{flex:1; overflow-y:auto; scroll-snap-type:y mandatory; -webkit-overflow-scrolling:touch; padding:14px 18px 30px;}
-.study-card{
-  scroll-snap-align:start; min-height:calc(100% - 14px); background:var(--surface); border-radius:24px;
-  padding:26px 22px; margin-bottom:14px; border:1px solid var(--line); display:flex; flex-direction:column;
-}
-.study-card .tag{
-  font-family:'SFMono-Regular',Consolas,monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
-  font-weight:700; padding:4px 10px; border-radius:20px; display:inline-block; margin-bottom:14px; align-self:flex-start;
-}
-.study-card h2{font-size:20px; font-weight:800; letter-spacing:-0.01em; margin-bottom:14px; line-height:1.25;}
-.study-card .body-text{font-size:14.5px; line-height:1.65; color:var(--ink);}
-.study-card .body-text p{margin-bottom:10px;}
-.study-card ul.organ-list{list-style:none; margin-top:6px;}
-.study-card ul.organ-list li{
-  display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.5;
-}
-.study-card ul.organ-list li:last-child{border-bottom:none;}
-.organ-name{font-weight:700; flex-shrink:0; min-width:120px;}
-.organ-desc{color:var(--ink-dim);}
-.compare-table{margin-top:8px; border:1px solid var(--line); border-radius:14px; overflow:hidden;}
-.compare-row{display:flex; border-bottom:1px solid var(--line);}
-.compare-row:last-child{border-bottom:none;}
-.compare-row > div{flex:1; padding:10px 12px; font-size:13px; line-height:1.5;}
-.compare-row > div:first-child{border-right:1px solid var(--line); font-weight:700;}
-.compare-head{background:var(--bg-soft); font-weight:800; font-size:12.5px;}
-.alert-box{
-  margin-top:14px; background:var(--t3-soft); border-left:4px solid var(--t3); border-radius:10px; padding:12px 14px;
-  font-size:13px; line-height:1.55; color:#7A3A10;
-}
-.help-numbers{display:flex; gap:10px; margin-top:14px;}
-.help-num{flex:1; background:var(--bg-soft); border-radius:14px; padding:12px; text-align:center;}
-.help-num .n{font-family:'SFMono-Regular',Consolas,monospace; font-size:22px; font-weight:800; color:var(--t3);}
-.help-num .l{font-size:11px; color:var(--ink-dim); margin-top:2px;}
-.study-nav{padding:10px 18px 18px; flex-shrink:0;}
-
-.btn{
-  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:15px;
-  border-radius:16px; border:none; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit;
-  transition:transform .1s ease;
-}
-.btn:active{transform:scale(.97);}
-.btn-primary{background:var(--ink); color:#fff;}
-.btn-accent{color:#fff;}
-.btn-ghost{background:var(--surface); color:var(--ink); border:1px solid var(--line);}
-
-/* ===== QUIZ ===== */
-.quiz-head{padding:14px 18px 0; flex-shrink:0;}
-.quiz-progress-track{height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-top:10px;}
-.quiz-progress-fill{height:100%; border-radius:3px; transition:width .3s ease;}
-.quiz-meta{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--ink-dim); margin-top:8px; font-family:'SFMono-Regular',Consolas,monospace;}
-.quiz-body{flex:1; overflow-y:auto; padding:18px 18px 110px; -webkit-overflow-scrolling:touch;}
-.quiz-question{font-size:19px; font-weight:800; line-height:1.35; margin-bottom:18px; letter-spacing:-0.01em;}
-.option-btn{
-  display:block; width:100%; text-align:left; padding:15px 16px; margin-bottom:10px; border-radius:14px;
-  border:1.5px solid var(--line); background:var(--surface); font-size:14.5px; font-weight:600; color:var(--ink);
-  cursor:pointer; font-family:inherit; line-height:1.4; transition:all .12s ease;
-}
-.option-btn:active{transform:scale(.985);}
-.option-btn.correct{background:var(--good); border-color:var(--good); color:#fff;}
-.option-btn.wrong{background:var(--bad); border-color:var(--bad); color:#fff; animation:shake .35s;}
-.option-btn.dim{opacity:.45; pointer-events:none;}
-@keyframes shake{
-  10%,90%{transform:translateX(-2px);} 20%,80%{transform:translateX(4px);}
-  30%,50%,70%{transform:translateX(-7px);} 40%,60%{transform:translateX(7px);}
-}
-.feedback-note{
-  margin-top:6px; padding:12px 14px; border-radius:12px; font-size:13px; line-height:1.5; display:none;
-}
-.feedback-note.show{display:block;}
-.feedback-note.retry{background:#FFF1F0; color:#B23226;}
-.feedback-note.correct-fb{background:var(--t2-soft); color:#0F6B45;}
-.refresher-card{
-  margin-top:14px; background:var(--bg-soft); border:1.5px dashed var(--ink-dim); border-radius:14px; padding:14px;
-  display:none;
-}
-.refresher-card.show{display:block;}
-.refresher-card .rh{font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; color:var(--ink-dim);}
-.refresher-card .rb{font-size:13.5px; line-height:1.55;}
-.quiz-foot{
-  position:absolute; bottom:0; left:0; right:0; padding:14px 18px calc(14px + env(safe-area-inset-bottom));
-  background:linear-gradient(to top, var(--bg) 70%, transparent); flex-shrink:0;
-}
-.quiz-foot .btn{display:none;}
-.quiz-foot .btn.show{display:flex;}
-
-/* ===== RESULTS ===== */
-.results-scroll{flex:1; overflow-y:auto; padding:24px 18px 30px;}
-.gauge-wrap{display:flex; flex-direction:column; align-items:center; padding:10px 0 20px;}
-.gauge-label{font-size:13px; color:var(--ink-dim); margin-top:8px; font-weight:600;}
-.gauge-fb{font-size:14px; font-weight:700; margin-top:4px;}
-.breakdown-row{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
-.breakdown-row .bname{font-size:12.5px; font-weight:700; width:120px; flex-shrink:0;}
-.breakdown-track{flex:1; height:9px; background:var(--line); border-radius:5px; overflow:hidden;}
-.breakdown-fill{height:100%; border-radius:5px;}
-.breakdown-pct{font-family:'SFMono-Regular',Consolas,monospace; font-size:12px; width:38px; text-align:right; flex-shrink:0;}
-.review-item{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px;}
-.review-item .rq{font-weight:700; font-size:13.5px; margin-bottom:6px;}
-.review-item .ra{font-size:12.5px; color:var(--good); margin-bottom:4px;}
-.review-item .re{font-size:12px; color:var(--ink-dim); line-height:1.5;}
-.results-actions{display:flex; gap:10px; margin-top:18px;}
-
-::-webkit-scrollbar{width:0; height:0;}
-:focus-visible{outline:3px solid var(--t1); outline-offset:2px;}
-@media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+  .toast{ position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:var(--navy-deep); border:1px solid var(--gold); color:var(--gold-bright); padding:10px 18px; border-radius:30px; font-size:13.5px; font-weight:700; z-index:40; opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(-6px); }
 </style>
 </head>
 <body>
-<div id="app-frame">
 
-  <div class="view-stack">
+<div class="waves">
+  <svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 C1400,120 1600,0 1800,60 C2000,120 2200,0 2400,60 C2600,120 2800,0 3000,60 C3200,120 3400,0 3600,60 L3600,120 L0,120 Z" fill="#0a2540" opacity="0.6"/></svg>
+</div>
 
-    <!-- HOME -->
-    <section class="view active" id="view-home">
-      <div class="home-scroll">
-        <div class="hero">
-          <div class="hero-eyebrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
-            Estación Científica · 4to grado
-          </div>
-          <h1>Laboratorio del Cuerpo Humano</h1>
-          <p>Investigá los tres módulos para prepararte a fondo para tu prueba de Ciencias del viernes 26 de junio.</p>
-        </div>
+<!-- SPLASH -->
+<section id="splash" class="screen active">
+  <div class="jolly-roger">🏴‍☠️</div>
+  <h1>La Ruta de la<br>Biodiversidad</h1>
+  <p class="sub">Zarpa por el Grand Line de la Biodiversidad. Cinco islas guardan los secretos de la Ecología, la Biodiversidad de Costa Rica y sus amenazas. ¡Reúne Berries y conviértete en el Rey de los Naturalistas!</p>
+  <div class="flag-line">
+    <span>🧭 5 islas</span>
+    <span>💰 Berries por acierto</span>
+    <span>🦜 Ciencias · IV Grado</span>
+  </div>
+  <button class="btn-primary" onclick="goTo('mapScreen'); renderMap();">¡Zarpar! ⛵</button>
+  <div><button class="btn-ghost" id="resetBtn" onclick="resetProgress()">Reiniciar viaje</button></div>
+</section>
 
-        <div class="beaker-wrap">
-          <svg class="beaker-svg" width="46" height="58" viewBox="0 0 46 58" fill="none">
-            <path d="M16 4H30V18L40 48C41.5 52 38.5 56 34 56H12C7.5 56 4.5 52 6 48L16 18V4Z" stroke="#0E2A35" stroke-width="2.2" fill="#fff"/>
-            <path id="beaker-liquid" d="M9 48C9 48 12 38 23 38C34 38 37 48 37 48C37.5 51.5 35.5 54 32 54H14C10.5 54 8.5 51.5 9 48Z" fill="#2E86AB"/>
-            <line x1="14" y1="4" x2="32" y2="4" stroke="#0E2A35" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-          <div class="beaker-text">
-            <div class="label">Progreso general</div>
-            <div class="value" id="home-progress-text">0 / 3 módulos completos</div>
-          </div>
-        </div>
+<!-- MAP -->
+<section id="mapScreen" class="screen">
+  <div class="topbar">
+    <h2>🗺️ Mapa del Grand Line</h2>
+    <div class="berries">💰 <span id="berryCount">0</span></div>
+  </div>
+  <div class="map-wrap">
+    <p class="map-intro">Toca una isla desbloqueada para comenzar tu práctica. Debes completar cada isla para desbloquear la siguiente.</p>
+    <div class="route" id="routeWrap"></div>
+  </div>
+</section>
 
-        <div class="section-label">Módulos de investigación</div>
-        <div id="modulos-list"></div>
-
-        <div class="help-card" onclick="openHelp()">
-          <div class="htitle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 6V11C20 16.5 16.5 21 12 22C7.5 21 4 16.5 4 11V6L12 2Z" stroke="#9C4A14" stroke-width="2"/></svg>
-            Tarjeta de ayuda
-          </div>
-          <p>Líneas de protección para niños, niñas y adolescentes en Costa Rica. Tocá para ver siempre.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- STUDY -->
-    <section class="view" id="view-study">
-      <div class="topbar">
-        <button class="icon-btn" onclick="goHome()" aria-label="Salir">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        </button>
-        <div style="font-weight:800; font-size:14.5px;" id="study-title">Módulo</div>
-      </div>
-      <div class="study-progress" id="study-progress"></div>
-      <div class="study-deck" id="study-deck"></div>
-      <div class="study-nav">
-        <button class="btn btn-accent" id="study-to-quiz-btn" onclick="startQuiz(currentModulo)">Ir al quiz de este módulo →</button>
-      </div>
-    </section>
-
-    <!-- QUIZ -->
-    <section class="view" id="view-quiz">
-      <div class="quiz-head">
-        <div class="topbar" style="padding:0;">
-          <button class="icon-btn" onclick="goHome()" aria-label="Salir">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          </button>
-          <div style="font-weight:800; font-size:14.5px;" id="quiz-title">Quiz</div>
-        </div>
-        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
-        <div class="quiz-meta">
-          <span id="quiz-counter">Pregunta 1/10</span>
-          <span id="quiz-intentos"></span>
-        </div>
-      </div>
-      <div class="quiz-body" id="quiz-body"></div>
-      <div class="quiz-foot">
-        <button class="btn btn-primary" id="quiz-continue-btn" onclick="nextQuestion()">Continuar →</button>
-      </div>
-    </section>
-
-    <!-- RESULTS -->
-    <section class="view" id="view-results">
-      <div class="topbar">
-        <button class="icon-btn" onclick="goHome()" aria-label="Cerrar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        </button>
-        <div style="font-weight:800; font-size:14.5px;">Resultados del módulo</div>
-      </div>
-      <div class="results-scroll">
-        <div class="gauge-wrap">
-          <svg width="160" height="160" viewBox="0 0 160 160">
-            <circle cx="80" cy="80" r="68" fill="none" stroke="var(--line)" stroke-width="14"/>
-            <circle id="gauge-circle" cx="80" cy="80" r="68" fill="none" stroke="var(--t1)" stroke-width="14"
-              stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="427" transform="rotate(-90 80 80)"/>
-            <text x="80" y="76" text-anchor="middle" font-size="34" font-weight="800" fill="var(--ink)" id="gauge-num">0</text>
-            <text x="80" y="98" text-anchor="middle" font-size="12" fill="var(--ink-dim)">de 100</text>
-          </svg>
-          <div class="gauge-label" id="gauge-label-modulo">Módulo</div>
-          <div class="gauge-fb" id="gauge-feedback"></div>
-        </div>
-        <div class="section-label">Por habilidad evaluada</div>
-        <div id="breakdown-list"></div>
-        <div class="section-label" id="review-label" style="display:none;">Para repasar</div>
-        <div id="review-list"></div>
-        <div class="results-actions">
-          <button class="btn btn-ghost" onclick="startQuiz(currentModulo)">Reintentar</button>
-          <button class="btn btn-primary" onclick="goHome()">Ir al inicio</button>
-        </div>
-      </div>
-    </section>
-
+<!-- ISLAND OVERLAY -->
+<div id="islandOverlay">
+  <div class="isl-header">
+    <button class="back" onclick="closeIsland()">← Mapa</button>
+    <h2 id="islandTitle">Isla</h2>
+    <div class="berries">💰 <span id="berryCountIsl">0</span></div>
+  </div>
+  <div class="isl-body">
+    <div class="qcounter" id="qCounter"></div>
+    <div class="card" id="questionCard"></div>
   </div>
 </div>
 
+<!-- FINALE -->
+<section id="finale" class="screen">
+  <div class="chest">🏆💰</div>
+  <h1>¡Has conquistado el Grand Line!</h1>
+  <p>Tu tripulación completó todas las islas de la biodiversidad. El conocimiento sobre los ecosistemas de Costa Rica ahora es tu mayor tesoro.</p>
+  <div class="berry-total">💰 <span id="finalBerries">0</span> Berries</div>
+  <button class="btn-primary" onclick="goTo('mapScreen'); renderMap();">Volver al mapa</button>
+  <div><button class="btn-ghost" onclick="resetProgress()">Reiniciar viaje</button></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
 <script>
-/* ===================== DATOS ===================== */
-const MODULOS = [
-  {id:1, nombre:"Sistemas del Cuerpo", sub:"Órganos reproductores", color:"#2E86AB", soft:"#E3F0F7",
-   icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M9 3v5L5 16a3 3 0 0 0 3 4h8a3 3 0 0 0 3-4l-4-8V3" stroke="white" stroke-width="2" stroke-linejoin="round"/><line x1="7" y1="3" x2="11" y2="3" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="6.5" y1="14" x2="15.5" y2="14" stroke="white" stroke-width="1.6"/></svg>`},
-  {id:2, nombre:"Laboratorio de Prevención", sub:"Hábitos saludables", color:"#1FAE6E", soft:"#E1F6EC",
-   icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M9 2h6M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2" stroke="white" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="15" r="1" fill="white"/><circle cx="13" cy="17" r="1.2" fill="white"/></svg>`},
-  {id:3, nombre:"Mi Derecho a Estar Protegido/a", sub:"Integridad y denuncia", color:"#E8702A", soft:"#FCE9DA",
-   icon:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 6V11C20 16.5 16.5 21 12 22C7.5 21 4 16.5 4 11V6L12 2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+/* ============================================================
+   DATOS: 5 islas basadas en la Práctica Formativa de Ciencias
+   4to Grado MEP — Biodiversidad de Costa Rica
+   ============================================================ */
+const ISLANDS = [
+  {
+    id:1, name:"Isla Ecolandia", icon:"🌴",
+    subtitle:"Conceptos básicos de Ecología",
+    questions:[
+      {type:'mc', prompt:"Un pirata encuentra este concepto: 'Conjunto de seres vivos interactuando entre sí y con los componentes no vivos de su entorno'. ¿Qué término es?",
+        options:["Ecosistema","Hábitat","Población","Individuo"], correct:0},
+      {type:'mc', prompt:"'Espacio físico con las condiciones adecuadas donde vive y se desarrolla una especie' corresponde a:",
+        options:["Nicho ecológico","Hábitat","Ecología","Especie"], correct:1},
+      {type:'mc', prompt:"'Función, papel o profesión que desempeña un organismo dentro de su ecosistema (ej. depredador, polinizador)' es:",
+        options:["Ecosistema","Población","Nicho Ecológico","Individuo"], correct:2},
+      {type:'mc', prompt:"'Grupo de organismos capaces de reproducirse entre sí y tener descendencia fértil (ej: el yigüirro)' se llama:",
+        options:["Especie","Hábitat","Ecología","Ecosistema"], correct:0},
+      {type:'mc', prompt:"'Conjunto de individuos de la MISMA especie que habitan un área determinada al mismo tiempo' es:",
+        options:["Ecosistema","Individuo","Población","Nicho Ecológico"], correct:2},
+      {type:'mc', prompt:"'Ciencia que estudia las relaciones entre los seres vivos y su medio ambiente' se llama:",
+        options:["Biología","Ecología","Geografía","Genética"], correct:1},
+      {type:'mc', prompt:"'Un único ser vivo, independiente de cualquier especie (ej: un venado cola blanca)' es:",
+        options:["Población","Especie","Individuo","Hábitat"], correct:2},
+      {type:'classify', prompt:"El Log Pose detecta elementos del ecosistema. Clasifica cada uno como Biótico (vivo) o Abiótico (no vivo):",
+        items:[
+          {text:"Agua", cat:"Abiótico"},{text:"Jaguar", cat:"Biótico"},{text:"Luz solar", cat:"Abiótico"},
+          {text:"Monos congo", cat:"Biótico"},{text:"Temperatura", cat:"Abiótico"},{text:"Suelo", cat:"Abiótico"},
+          {text:"Orquídeas", cat:"Biótico"},{text:"Aire", cat:"Abiótico"},{text:"Hongos", cat:"Biótico"},{text:"Roca", cat:"Abiótico"}
+        ], cats:["Biótico","Abiótico"]},
+      {type:'mc', prompt:"¿Cómo se llaman los organismos que producen su propio alimento (como las plantas)?",
+        options:["Heterótrofos","Autótrofos","Consumidores","Descomponedores"], correct:1},
+      {type:'mc', prompt:"¿Cuál de los siguientes es un ejemplo de organismo AUTÓTROFO?",
+        options:["León","Hongo","Planta verde","Ser humano"], correct:2},
+      {type:'mc', prompt:"¿Cómo se llaman los organismos que se alimentan de otros seres vivos para obtener energía?",
+        options:["Autótrofos","Productores","Heterótrofos","Fotosintéticos"], correct:2},
+      {type:'mc', prompt:"¿Cuál de los siguientes es un ejemplo de organismo HETERÓTROFO?",
+        options:["Alga","León","Helecho","Musgo"], correct:1},
+    ]
+  },
+  {
+    id:2, name:"Isla Respiralia", icon:"🫁",
+    subtitle:"Respiración y adaptaciones vitales",
+    questions:[
+      {type:'mc', prompt:"La lombriz de tierra y la rana intercambian gases directamente a través de su piel húmeda. ¿Qué tipo de respiración es?",
+        options:["Branquial","Cutánea","Traqueal","Pulmonar"], correct:1},
+      {type:'mc', prompt:"Los peces (trucha, tiburón) absorben oxígeno disuelto en el agua mediante láminas rojas. ¿Qué tipo de respiración es?",
+        options:["Branquial","Cutánea","Traqueal","Pulmonar"], correct:0},
+      {type:'mc', prompt:"En los insectos, el aire entra por orificios (estigmas) y se distribuye por una red de tubos internos. ¿Qué tipo de respiración es?",
+        options:["Pulmonar","Branquial","Traqueal","Cutánea"], correct:2},
+      {type:'mc', prompt:"En mamíferos, aves y reptiles, el aire ingresa por las vías respiratorias hasta órganos esponjosos internos. ¿Qué tipo de respiración es?",
+        options:["Cutánea","Traqueal","Branquial","Pulmonar"], correct:3},
+      {type:'mc', prompt:"¿Por qué el pico del tucán es largo y fuerte?",
+        options:["Para cavar túneles en la tierra","Para alcanzar y manipular frutos en ramas altas o difíciles","Para nadar más rápido en el agua","Para camuflarse entre las hojas"], correct:1},
+      {type:'mc', prompt:"¿Qué adaptación especial tienen los felinos (como el puma) en sus dientes para alimentarse?",
+        options:["Dientes planos para moler semillas","Colmillos largos y afilados para sujetar y desgarrar carne","Dientes que crecen toda la vida como roedores","No tienen dientes, solo pico"], correct:1},
+      {type:'mc', prompt:"¿Cuál es la diferencia principal entre reproducción OVÍPARA y VIVÍPARA?",
+        options:["La ovípara nace de huevos fuera del cuerpo de la madre; la vivípara se desarrolla dentro del cuerpo de la madre","Son exactamente lo mismo","La vivípara solo ocurre en peces","La ovípara solo ocurre en plantas"], correct:0},
+      {type:'mc', prompt:"¿Cómo ayudan las flores vistosas y el néctar a la reproducción de las plantas?",
+        options:["Espantan a los herbívoros","Atraen polinizadores (abejas, colibríes) que transportan el polen entre flores","Sirven solo de decoración","Absorben más agua de la lluvia"], correct:1},
+      {type:'mc', prompt:"El camaleón y la rana verde usan el camuflaje (mimetismo). ¿Cómo les sirve para sobrevivir?",
+        options:["Les permite pasar desapercibidos ante depredadores o presas al confundirse con el entorno","Les ayuda a nadar más rápido","Les da más fuerza muscular","Los hace más veloces en tierra"], correct:0},
+      {type:'mc', prompt:"El puercoespín tiene espinas afiladas. ¿Cómo le sirven para sobrevivir?",
+        options:["Para atraer pareja","Para disuadir físicamente a los depredadores de atacarlo","Para trepar árboles","Para regular su temperatura"], correct:1},
+      {type:'mc', prompt:"El zorrillo libera una sustancia de olor fuerte y fétido. ¿Cómo le sirve para sobrevivir?",
+        options:["Ahuyenta a los depredadores sin necesidad de pelear","Le ayuda a digerir mejor su comida","Atrae a sus presas","Le sirve para camuflarse"], correct:0},
+    ]
+  },
+  {
+    id:3, name:"Isla Costa Rica Grande", icon:"🌋",
+    subtitle:"Biodiversidad de Costa Rica",
+    questions:[
+      {type:'mc', prompt:"Costa Rica alberga cerca del 5% de la biodiversidad mundial en un territorio pequeño. ¿Cómo influye el CLIMA TROPICAL en esta riqueza?",
+        options:["El calor y la humedad constantes permiten que muchísimas especies vivan y se reproduzcan todo el año","El clima frío obliga a las especies a hibernar todo el año","El clima tropical impide el crecimiento de plantas","No influye en nada"], correct:0},
+      {type:'mc', prompt:"¿Cómo influye la ALTITUD Y TOPOGRAFÍA VARIADA (montañas y valles) en la biodiversidad?",
+        options:["Crea muchos microclimas y ambientes distintos donde se adaptan diferentes especies","Hace que solo exista un tipo de animal en todo el país","Elimina la posibilidad de que existan bosques","No tiene relación con la biodiversidad"], correct:0},
+      {type:'mc', prompt:"Costa Rica es un 'puente biológico' entre Norte y Sudamérica. ¿Qué significa esto para la biodiversidad?",
+        options:["Que ningún animal puede cruzar el país","Que especies de ambos continentes se encuentran, se mezclan y coexisten aquí","Que Costa Rica solo tiene especies asiáticas","Que el país está aislado del resto del continente"], correct:1},
+      {type:'mc', prompt:"Costa Rica tiene bosques lluviosos, secos, nubosos, arrecifes y manglares. ¿Por qué esta VARIEDAD DE ECOSISTEMAS aumenta la biodiversidad?",
+        options:["Cada ecosistema ofrece condiciones distintas donde se adaptan especies diferentes y únicas","Todos los ecosistemas son iguales, así que no cambia nada","Reduce el número total de especies","Solo sirve para el turismo, no para la biodiversidad"], correct:0},
+      {type:'checklist', prompt:"El Sombrero de Paja necesita saber qué beneficios reales nos da la biodiversidad costarricense. Marca TODOS los beneficios verdaderos:",
+        options:[
+          {text:"Fuente de alimentos frescos y variados (frutas, vegetales, granos)", correct:true},
+          {text:"Obtención de medicamentos a partir de plantas y hongos", correct:true},
+          {text:"Desarrollo del ecoturismo, que genera empleo y recursos económicos", correct:true},
+          {text:"Aumento del calentamiento global y erosión de los suelos", correct:false},
+          {text:"Conservación de material genético para investigaciones científicas futuras", correct:true},
+          {text:"Purificación del aire y del agua por medio de los bosques y ríos", correct:true}
+        ]},
+    ]
+  },
+  {
+    id:4, name:"Isla Tormenta Humana", icon:"🪓",
+    subtitle:"Amenazas a la biodiversidad",
+    questions:[
+      {type:'mc', prompt:"El uso desmedido de AGROQUÍMICOS en cultivos, ¿en qué consiste principalmente?",
+        options:["Aplicación excesiva de pesticidas y fertilizantes químicos en los cultivos","Sembrar árboles nativos alrededor del cultivo","No usar ningún tipo de químico en la siembra","Rotar los cultivos cada año"], correct:0},
+      {type:'mc', prompt:"¿Cuál es una consecuencia grave de la CAZA Y PESCA ILEGAL?",
+        options:["Aumenta la cantidad de animales silvestres","Reducción de poblaciones de fauna silvestre y riesgo de extinción de especies","Mejora la calidad del agua","No tiene ninguna consecuencia"], correct:1},
+      {type:'mc', prompt:"¿Cuál es una consecuencia de los MONOCULTIVOS EXTENSIVOS (sembrar una sola especie en grandes extensiones)?",
+        options:["Pérdida de diversidad genética y degradación del suelo","Aumento de la biodiversidad local","Mejora del hábitat para todas las especies","No afecta al ecosistema"], correct:0},
+      {type:'mc', prompt:"La MINERÍA A CIELO ABIERTO, ¿en qué consiste?",
+        options:["Extracción de minerales removiendo grandes cantidades de tierra y vegetación, a veces con cianuro o mercurio","Sembrar árboles para reforestar zonas mineras","Recolectar rocas pequeñas sin dañar el terreno","Construir parques nacionales"], correct:0},
+      {type:'mc', prompt:"¿Cuál es una consecuencia directa de los INCENDIOS FORESTALES no controlados?",
+        options:["Destrucción de hábitats y muerte de fauna y flora en el área quemada","Aumento inmediato de la biodiversidad","Mejora la fertilidad del suelo sin ningún daño","No afecta a los animales del bosque"], correct:0},
+      {type:'open', prompt:"Como parte de la tripulación, escribe 3 acciones que TÚ puedes hacer en la ESCUELA para proteger la biodiversidad:", placeholder:"1. ...\n2. ...\n3. ..."},
+      {type:'open', prompt:"Ahora escribe 3 acciones que puedes hacer en tu HOGAR o COMUNIDAD para proteger la biodiversidad:", placeholder:"1. ...\n2. ...\n3. ..."},
+    ]
+  },
+  {
+    id:5, name:"Isla del Bosque de Don Carlos", icon:"🐒",
+    subtitle:"Caso de análisis final",
+    questions:[
+      {type:'checklist', prompt:"Lee el caso: Don Carlos vive cerca de un bosque en Sarapiquí. Parte del bosque fue cortado para sembrar piña en monocultivo, se usaron muchos plaguicidas, los monos congo ya no tienen árboles para desplazarse, el agua huele a químicos y hay caza ilegal de lapas rojas. Marca las amenazas que SÍ aparecen en el texto:",
+        options:[
+          {text:"Deforestación para monocultivo de piña", correct:true},
+          {text:"Uso de plaguicidas que contaminan el agua", correct:true},
+          {text:"Caza ilegal de lapas rojas", correct:true},
+          {text:"Un incendio forestal", correct:false},
+          {text:"Minería a cielo abierto", correct:false}
+        ]},
+      {type:'open', prompt:"¿Qué impacto directo sufre el HÁBITAT y el NICHO ECOLÓGICO de los monos congo debido a la deforestación? Explica con tus palabras.", placeholder:"Escribe tu respuesta aquí..."},
+      {type:'open', prompt:"Si fueras parte del comité ambiental de la comunidad, ¿qué DOS soluciones propondrías para frenar la problemática del bosque de Don Carlos?", placeholder:"1. ...\n2. ..."},
+    ]
+  }
 ];
 
-const STUDY = {
-  1:[
-    {tag:"Concepto", h:"¿Qué es un sistema del cuerpo?",
-     html:`<p>Tu cuerpo está formado por varios sistemas que trabajan en equipo: el digestivo, el respiratorio, el nervioso… y también los <b>sistemas reproductores</b>.</p>
-     <p>Estos órganos forman parte del cuidado general de tu cuerpo, igual que el corazón o los pulmones. Aprender sus nombres te ayuda a entender y cuidar mejor tu propio cuerpo.</p>`},
-    {tag:"Sistema masculino · externos", h:"Órganos externos",
-     html:`<ul class="organ-list">
-       <li><span class="organ-name">Pene</span><span class="organ-desc">Órgano externo del sistema reproductor masculino.</span></li>
-       <li><span class="organ-name">Escroto</span><span class="organ-desc">Bolsa de piel que protege los testículos.</span></li>
-       <li><span class="organ-name">Testículos</span><span class="organ-desc">Producen las células reproductoras masculinas.</span></li>
-     </ul>`},
-    {tag:"Sistema masculino · internos", h:"Órganos internos",
-     html:`<ul class="organ-list">
-       <li><span class="organ-name">Conductos deferentes</span><span class="organ-desc">Transportan las células reproductoras.</span></li>
-       <li><span class="organ-name">Vesícula seminal</span><span class="organ-desc">Produce líquidos del sistema.</span></li>
-       <li><span class="organ-name">Próstata</span><span class="organ-desc">Produce líquidos del sistema.</span></li>
-       <li><span class="organ-name">Uretra</span><span class="organ-desc">Conducto interno del sistema.</span></li>
-     </ul>`},
-    {tag:"Sistema femenino · externos", h:"Órganos externos",
-     html:`<ul class="organ-list">
-       <li><span class="organ-name">Vulva</span><span class="organ-desc">Parte externa del sistema reproductor femenino.</span></li>
-       <li><span class="organ-name">Labios mayores y menores</span><span class="organ-desc">Forman parte de la vulva.</span></li>
-       <li><span class="organ-name">Clítoris</span><span class="organ-desc">Órgano externo del sistema.</span></li>
-     </ul>`},
-    {tag:"Sistema femenino · internos", h:"Órganos internos",
-     html:`<ul class="organ-list">
-       <li><span class="organ-name">Ovarios</span><span class="organ-desc">Producen los óvulos.</span></li>
-       <li><span class="organ-name">Trompas de Falopio</span><span class="organ-desc">Conectan los ovarios con el útero.</span></li>
-       <li><span class="organ-name">Útero (matriz)</span><span class="organ-desc">Órgano interno principal.</span></li>
-       <li><span class="organ-name">Vagina</span><span class="organ-desc">Conducto interno del sistema.</span></li>
-     </ul>`},
-    {tag:"Resumen", h:"Comparación rápida",
-     html:`<div class="compare-table">
-       <div class="compare-row compare-head"><div>Masculino</div><div>Femenino</div></div>
-       <div class="compare-row"><div>Externos: pene, escroto, testículos</div><div>Externos: vulva, labios, clítoris</div></div>
-       <div class="compare-row"><div>Internos: cond. deferentes, vesícula seminal, próstata, uretra</div><div>Internos: ovarios, trompas de Falopio, útero, vagina</div></div>
-     </div>
-     <p style="margin-top:12px; font-size:13px; color:var(--ink-dim);">Truco para el examen: si está "por fuera y se ve", es externo. Si está "adentro del cuerpo", es interno.</p>`}
-  ],
-  2:[
-    {tag:"Hábito 1", h:"El aseo diario",
-     html:`<p>Bañarse <b>todos los días</b> ayuda a mantener limpios y saludables los sistemas reproductores. Es una de las medidas preventivas más simples y más importantes.</p>`},
-    {tag:"Hábito 2", h:"Ropa interior limpia",
-     html:`<p>Cambiar la ropa interior <b>todos los días</b> evita la acumulación de gérmenes y contribuye al buen funcionamiento del cuerpo.</p>`},
-    {tag:"Hábito 3", h:"Cuidado en baños públicos",
-     html:`<p>Al usar un baño público, lo recomendable es <b>desinfectar el servicio sanitario</b> antes de usarlo, para evitar el contacto con gérmenes.</p>`},
-    {tag:"Hábito 4", h:"Evitar sustancias dañinas",
-     html:`<p>Evitar el uso de <b>drogas y sustancias tóxicas</b> también protege el buen funcionamiento de los sistemas reproductores, igual que protege todo el cuerpo.</p>`},
-    {tag:"Hábito 5", h:"Denunciar la violencia",
-     html:`<p>Otra medida preventiva muy importante es <b>denunciar</b> cualquier manifestación de violencia. En el Módulo 3 vas a aprender exactamente cómo y a quién acudir.</p>`},
-    {tag:"Resumen", h:"Checklist de hábitos saludables",
-     html:`<ul class="organ-list">
-       <li><span class="organ-name">✓</span><span class="organ-desc">Baño diario</span></li>
-       <li><span class="organ-name">✓</span><span class="organ-desc">Ropa interior limpia cada día</span></li>
-       <li><span class="organ-name">✓</span><span class="organ-desc">Higiene en baños públicos</span></li>
-       <li><span class="organ-name">✓</span><span class="organ-desc">Evitar drogas y sustancias tóxicas</span></li>
-       <li><span class="organ-name">✓</span><span class="organ-desc">Denunciar la violencia</span></li>
-     </ul>`}
-  ],
-  3:[
-    {tag:"Concepto", h:"¿Qué es la integridad humana?",
-     html:`<p>Es el derecho que <b>todas las personas</b> tenemos a ser tratadas con respeto, a que nuestro cuerpo y nuestros sentimientos sean valorados, y a estar protegidas de cualquier daño.</p>
-     <p>Cuidar la integridad propia y la de los demás es parte de construir relaciones sanas en la casa, la escuela y la comunidad.</p>`},
-    {tag:"Reconocer", h:"Tipos de maltrato que debes reconocer",
-     html:`<ul class="organ-list">
-       <li><span class="organ-name">Físico</span><span class="organ-desc">Cuando alguien lastima el cuerpo de otra persona.</span></li>
-       <li><span class="organ-name">Psicológico</span><span class="organ-desc">Cuando alguien dice cosas que hieren, humilla o asusta de forma repetida.</span></li>
-       <li><span class="organ-name">Sexual</span><span class="organ-desc">Cuando alguien toca el cuerpo de otra persona sin su permiso.</span></li>
-       <li><span class="organ-name">Bullying</span><span class="organ-desc">Maltrato repetido entre compañeros: burlas, exclusión o agresiones.</span></li>
-     </ul>
-     <div class="alert-box">Ninguna de estas situaciones es culpa de quien las sufre. Siempre hay que contárselo a un adulto de confianza.</div>`},
-    {tag:"Señales de alerta", h:"¿Cómo reconocer una señal de alerta?",
-     html:`<ul class="organ-list">
-       <li><span class="organ-name">1</span><span class="organ-desc">Alguien te hace sentir incómodo/a o asustado/a.</span></li>
-       <li><span class="organ-name">2</span><span class="organ-desc">Alguien te pide guardar en secreto algo de un adulto.</span></li>
-       <li><span class="organ-name">3</span><span class="organ-desc">Alguien te trata mal de forma repetida.</span></li>
-     </ul>`},
-    {tag:"Mi cuerpo", h:"Tu cuerpo es tuyo",
-     html:`<p>Tenés derecho a decir <b>"NO"</b> y a que se respete tu cuerpo y tus sentimientos.</p>
-     <p>Ningún adulto debería pedirte guardar un secreto que te hace sentir mal. Si alguien lo hace, contale a otra persona de confianza, aunque te hayan pedido que no lo hagas.</p>`},
-    {tag:"¿A quién acudir?", h:"Adultos y líneas de ayuda",
-     html:`<p>Podés acudir a un adulto de confianza: tus papás, encargados, un profesor o profesora, o la persona orientadora del centro educativo.</p>
-     <p>En Costa Rica también existen líneas gratuitas de ayuda:</p>
-     <div class="help-numbers">
-       <div class="help-num"><div class="n">1147</div><div class="l">PANI · L-V 7am–10pm</div></div>
-       <div class="help-num"><div class="n">911</div><div class="l">Emergencias 24h</div></div>
-     </div>`},
-    {tag:"Resumen", h:"Relaciones de respeto",
-     html:`<p>Evitar los estereotipos de género, tratar a todas las personas con igualdad, y construir relaciones armoniosas en la casa, la escuela y la comunidad: así se protege la integridad de todos y todas.</p>`}
-  ]
-};
+/* ============================================================
+   ESTADO Y PERSISTENCIA
+   ============================================================ */
+const STORAGE_KEY = "onepiece_biodiversidad_progress_v1";
+let state = loadState();
 
-const QUIZ = {
-  1:[
-    {q:"¿Cuáles son los dos sistemas reproductores del cuerpo humano?", o:["Masculino y femenino","Digestivo y nervioso","Interno y externo solamente","Óseo y muscular"], c:0, e:"El cuerpo humano tiene un sistema reproductor masculino y uno femenino."},
-    {q:"¿Cuál de estas opciones es un órgano EXTERNO del sistema masculino?", o:["Próstata","Testículos","Vesícula seminal","Conducto deferente"], c:1, e:"Los testículos están por fuera del cuerpo, protegidos por el escroto."},
-    {q:"¿Cuál de estas opciones es un órgano INTERNO del sistema masculino?", o:["Pene","Escroto","Próstata","Ninguno"], c:2, e:"La próstata está dentro del cuerpo y produce líquidos del sistema."},
-    {q:"¿Dónde se producen los óvulos?", o:["En el útero","En la vagina","En los ovarios","En la vulva"], c:2, e:"Los ovarios son los órganos que producen los óvulos."},
-    {q:"¿Cómo se le llama también al útero?", o:["Vulva","Matriz","Trompa","Vesícula"], c:1, e:"El útero también se conoce como matriz."},
-    {q:"¿Cuál de estos es un órgano EXTERNO del sistema femenino?", o:["Útero","Ovarios","Vulva","Trompas de Falopio"], c:2, e:"La vulva es la parte externa visible del sistema reproductor femenino."},
-    {q:"¿Qué conecta los ovarios con el útero?", o:["La vagina","Las trompas de Falopio","La uretra","El escroto"], c:1, e:"Las trompas de Falopio comunican los ovarios con el útero."},
-    {q:"¿Cuál es la bolsa de piel que protege los testículos?", o:["La próstata","El escroto","La uretra","El conducto deferente"], c:1, e:"El escroto es la bolsa de piel que protege los testículos."},
-    {q:"La próstata pertenece al sistema reproductor...", o:["Femenino, órgano externo","Masculino, órgano interno","Femenino, órgano interno","Masculino, órgano externo"], c:1, e:"La próstata es un órgano interno del sistema reproductor masculino."},
-    {q:"¿Por qué es importante conocer los órganos de los sistemas reproductores?", o:["Para ganar el quiz","Para cuidar mejor el propio cuerpo","No es importante","Solo lo necesitan los médicos"], c:1, e:"Conocer tu cuerpo es parte del cuidado general de la salud."}
-  ],
-  2:[
-    {q:"¿Cada cuánto se debe cambiar la ropa interior?", o:["Una vez por semana","Todos los días","Cada dos días","Solo si está sucia"], c:1, e:"La ropa interior se debe cambiar todos los días."},
-    {q:"¿Qué se recomienda hacer antes de usar un baño público?", o:["Nada en especial","Desinfectar el servicio sanitario","Esperar a llegar a la casa","Usarlo sin tocar nada"], c:1, e:"Desinfectar el servicio sanitario reduce el contacto con gérmenes."},
-    {q:"Verdadero o falso: bañarse todos los días contribuye al buen funcionamiento de los sistemas reproductores.", o:["Verdadero","Falso"], c:0, e:"El aseo diario es una medida preventiva clave."},
-    {q:"¿Cuál de estas es una medida preventiva correcta?", o:["Compartir ropa interior","Cambiar la ropa interior a diario","Evitar bañarse en días fríos","Usar el baño público sin precaución"], c:1, e:"Cambiar la ropa interior a diario es un hábito saludable."},
-    {q:"¿Qué se debe evitar para proteger el buen funcionamiento del cuerpo?", o:["El agua","Las drogas y sustancias tóxicas","El ejercicio","Dormir"], c:1, e:"Las drogas y sustancias tóxicas afectan negativamente al cuerpo, incluyendo los sistemas reproductores."},
-    {q:"Según lo aprendido, ¿qué se debe hacer ante una manifestación de violencia?", o:["Ignorarla","Denunciarla","Guardar silencio","Resolverla solo/a"], c:1, e:"Denunciar la violencia es una medida preventiva importante."},
-    {q:"Ana se cambia la ropa interior solo una vez por semana. ¿Es una buena práctica?", o:["Sí","No"], c:1, e:"No es una buena práctica: debe cambiarse todos los días."},
-    {q:"Carlos desinfecta el inodoro antes de sentarse en un baño público. ¿Es una buena práctica?", o:["Sí","No"], c:0, e:"Sí, desinfectar antes de usar un baño público es una medida preventiva correcta."},
-    {q:"¿Por qué son importantes las medidas preventivas que estudiaste?", o:["Para complicarse la vida","Para mantener la salud y el buen funcionamiento del cuerpo","Solo importan en la escuela","No tienen ninguna razón"], c:1, e:"Las medidas preventivas mantienen la salud general del cuerpo."}
-  ],
-  3:[
-    {q:"¿Qué significa \"integridad humana\"?", o:["Tener buenas calificaciones","El derecho a ser tratado con respeto y estar protegido/a","Ser el más fuerte del grupo","Tener muchos amigos"], c:1, e:"La integridad humana es el derecho a ser respetado y protegido."},
-    {q:"Si alguien te toca de una forma que te hace sentir incómodo/a, ¿qué debés hacer?", o:["Quedarte callado/a","Decir que no y contarle a un adulto de confianza","Resolverlo tú solo/a","Guardarlo en secreto"], c:1, e:"Siempre hay que decir que no y avisar a un adulto de confianza."},
-    {q:"¿Cuál de estas personas podría ser un adulto de confianza?", o:["Un desconocido en la calle","Tus papás o un profesor","Cualquier persona en internet","Nadie, mejor no contar nada"], c:1, e:"Tus papás, encargados o un profesor/a son ejemplos de adultos de confianza."},
-    {q:"Verdadero o falso: es correcto guardar en secreto algo que te hace sentir mal o asustado/a.", o:["Verdadero","Falso"], c:1, e:"Falso. Ningún secreto que te haga sentir mal debe guardarse: siempre hay que contarlo."},
-    {q:"¿Qué es el bullying?", o:["Jugar con amigos","El maltrato repetido entre compañeros, como burlas o exclusión","Estudiar en grupo","Compartir materiales"], c:1, e:"El bullying es el maltrato repetido entre compañeros."},
-    {q:"¿Por qué es importante denunciar cuando algo está mal?", o:["No es importante","Para protegerte a ti y a otras personas","Solo para meter en problemas a alguien","Porque lo dice la maestra"], c:1, e:"Denunciar protege a quien sufre la situación y también a otras personas."},
-    {q:"¿Cuál es la línea gratuita del PANI para niños, niñas y adolescentes en Costa Rica?", o:["1147","2020","8080","1313"], c:0, e:"La línea 1147 del PANI atiende de lunes a viernes de 7am a 10pm."},
-    {q:"¿A qué número se debe llamar en una emergencia?", o:["911","123","000","1147"], c:0, e:"El 911 atiende emergencias las 24 horas."},
-    {q:"¿Quién decide sobre tu propio cuerpo?", o:["Cualquier adulto","Tú mismo/a: nadie puede tocarte sin tu permiso","Solo tus papás","Tus compañeros"], c:1, e:"Tu cuerpo es tuyo: nadie tiene derecho a tocarlo sin tu permiso."},
-    {q:"¿Qué actitud ayuda a construir relaciones de respeto?", o:["Tratar distinto según si es niño o niña","Tratar a todas las personas con igualdad","Burlarse de quien es diferente","Excluir a quien no piensa igual"], c:1, e:"Tratar a todas las personas con igualdad evita estereotipos y construye relaciones sanas."}
-  ]
-};
-
-/* ===================== ESTADO ===================== */
-let currentModulo = 1;
-let quizIndex = 0;
-let quizOrder = [];
-let attempts = 0;
-let firstTryCorrect = [];
-let failedQuestions = [];
-let scores = {1:null, 2:null, 3:null};
-let answeredThisQ = false;
-
-/* ===================== NAVEGACIÓN ===================== */
-function showView(id){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-function goHome(){ renderHome(); showView('view-home'); }
-
-/* ===================== HOME ===================== */
-function renderHome(){
-  const list = document.getElementById('modulos-list');
-  list.innerHTML = '';
-  let done = 0;
-  MODULOS.forEach(m=>{
-    const nota = scores[m.id];
-    if(nota!==null && nota>=70) done++;
-    const card = document.createElement('button');
-    card.className = 'modulo-card';
-    card.onclick = ()=>openModulo(m.id);
-    card.innerHTML = `
-      <div class="modulo-icon" style="background:${m.color}">${m.icon}</div>
-      <div class="modulo-info">
-        <div class="name">${m.nombre}</div>
-        <div class="sub">${m.sub} · ${QUIZ[m.id].length} preguntas</div>
-      </div>
-      <div class="modulo-meta">
-        <div class="badge-dot ${nota!==null && nota>=70 ? 'done':''}">
-          ${nota!==null && nota>=70 ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
-        </div>
-        <div class="score-chip">${nota!==null ? nota+'/100' : '—'}</div>
-      </div>`;
-    list.appendChild(card);
+function defaultState(){
+  const s = { berries:0, islands:{} };
+  ISLANDS.forEach(isl=>{
+    s.islands[isl.id] = { completed:false, answers:{}, firstTryCorrect:{} };
   });
-  document.getElementById('home-progress-text').textContent = `${done} / 3 módulos completos`;
-  const liquid = document.getElementById('beaker-liquid');
-  const colors = ['#2E86AB','#1FAE6E','#E8702A'];
-  liquid.setAttribute('fill', done===0 ? '#B9D8E2' : colors[Math.min(done,3)-1]);
+  return s;
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const fresh = defaultState();
+    return Object.assign(fresh, parsed);
+  }catch(e){ return defaultState(); }
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function resetProgress(){
+  if(!confirm("¿Seguro que quieres reiniciar todo tu viaje y tus Berries?")) return;
+  state = defaultState();
+  saveState();
+  goTo('splash');
+  toast("Viaje reiniciado. ¡Buena suerte, pirata!");
 }
 
-function openModulo(id){
-  currentModulo = id;
-  renderStudy(id);
-  showView('view-study');
+/* ============================================================
+   NAVEGACIÓN DE PANTALLAS
+   ============================================================ */
+function goTo(screenId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0,0);
+  updateBerryDisplays();
+}
+function updateBerryDisplays(){
+  document.getElementById('berryCount').textContent = state.berries;
+  document.getElementById('berryCountIsl').textContent = state.berries;
+  document.getElementById('finalBerries').textContent = state.berries;
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2200);
 }
 
-function openHelp(){
-  currentModulo = 3;
-  renderStudy(3);
-  showView('view-study');
-  setTimeout(()=>{
-    const deck = document.getElementById('study-deck');
-    const cards = deck.querySelectorAll('.study-card');
-    if(cards[4]) cards[4].scrollIntoView({behavior:'smooth'});
-  }, 80);
+/* ============================================================
+   MAPA
+   ============================================================ */
+function isIslandUnlocked(index){
+  if(index === 0) return true;
+  return state.islands[ISLANDS[index-1].id].completed;
+}
+function islandProgress(isl){
+  const total = isl.questions.filter(q=>q.type!=='open').length || isl.questions.length;
+  let done = 0;
+  const ansObj = state.islands[isl.id].answers;
+  isl.questions.forEach((q,i)=>{
+    if(q.type==='open'){ /* open items don't count toward bar but mark if filled */ return; }
+    if(ansObj[i] && ansObj[i].correctFinal) done++;
+  });
+  return {done, total};
+}
+function renderMap(){
+  const wrap = document.getElementById('routeWrap');
+  wrap.innerHTML = '';
+  let shipTop = 0;
+  ISLANDS.forEach((isl, idx)=>{
+    const unlocked = isIslandUnlocked(idx);
+    const completed = state.islands[isl.id].completed;
+    const prog = islandProgress(isl);
+    const node = document.createElement('div');
+    node.className = 'island-node' + (unlocked? '' : ' locked');
+    node.innerHTML = `
+      <div class="island-badge">${isl.icon}${completed?'<span class="check">✓</span>':''}</div>
+      <div class="island-info">
+        <h3>${isl.name}</h3>
+        <p>${isl.subtitle}${unlocked? '' : ' 🔒 Completa la isla anterior'}</p>
+        <div class="prog"><i style="width:${prog.total? (prog.done/prog.total*100):0}%"></i></div>
+      </div>`;
+    if(unlocked){
+      node.addEventListener('click', ()=>openIsland(isl.id));
+      if(!completed) shipTop = idx * 104 + 24;
+    } else if(shipTop === 0 && idx>0 && !isIslandUnlocked(idx-1===0?0:idx-1)){
+      // no-op
+    }
+    wrap.appendChild(node);
+  });
+  // place ship at first not-completed unlocked island (or last island if all done)
+  let shipIndex = ISLANDS.findIndex((isl)=> !state.islands[isl.id].completed);
+  if(shipIndex === -1) shipIndex = ISLANDS.length - 1;
+  const ship = document.createElement('div');
+  ship.className = 'ship-marker';
+  ship.textContent = '⛵';
+  ship.style.top = (shipIndex * 104 + 8) + 'px';
+  wrap.style.position = 'relative';
+  wrap.appendChild(ship);
+
+  updateBerryDisplays();
+
+  if(shipIndex === ISLANDS.length -1 && state.islands[ISLANDS[ISLANDS.length-1].id].completed){
+    setTimeout(()=>goTo('finale'), 400);
+  }
 }
 
-/* ===================== STUDY ===================== */
-function renderStudy(id){
-  const m = MODULOS.find(x=>x.id===id);
-  document.getElementById('study-title').textContent = m.nombre;
-  document.getElementById('study-to-quiz-btn').style.background = m.color;
-  document.getElementById('study-to-quiz-btn').style.color = '#fff';
+/* ============================================================
+   LÓGICA DE ISLA / PREGUNTAS
+   ============================================================ */
+let currentIslandId = null;
+let currentQIndex = 0;
 
-  const cards = STUDY[id];
-  const deck = document.getElementById('study-deck');
-  deck.innerHTML = cards.map(c=>`
-    <div class="study-card">
-      <span class="tag" style="background:${m.soft}; color:${m.color}">${c.tag}</span>
-      <h2>${c.h}</h2>
-      <div class="body-text">${c.html}</div>
-    </div>
-  `).join('');
-
-  const prog = document.getElementById('study-progress');
-  prog.innerHTML = cards.map(()=>`<span></span>`).join('');
-  const segs = prog.querySelectorAll('span');
-  deck.onscroll = ()=>{
-    const cardEls = deck.querySelectorAll('.study-card');
-    let idx = 0;
-    cardEls.forEach((el,i)=>{ if(el.offsetTop - deck.scrollTop < deck.clientHeight*0.5) idx = i; });
-    segs.forEach((s,i)=> s.classList.toggle('on', i<=idx));
-  };
-  segs[0] && segs[0].classList.add('on');
-}
-
-/* ===================== QUIZ ===================== */
-function shuffle(arr){
-  const a = arr.slice();
-  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
-  return a;
-}
-
-function startQuiz(id){
-  currentModulo = id;
-  quizOrder = shuffle(QUIZ[id].map((q,i)=>i));
-  quizIndex = 0;
-  attempts = 0;
-  firstTryCorrect = [];
-  failedQuestions = [];
-  const m = MODULOS.find(x=>x.id===id);
-  document.getElementById('quiz-title').textContent = m.nombre;
-  document.getElementById('quiz-progress-fill').style.background = m.color;
-  showView('view-quiz');
+function openIsland(islandId){
+  currentIslandId = islandId;
+  currentQIndex = 0;
+  // resume at first unanswered-correctly question
+  const isl = getIsland(islandId);
+  const answers = state.islands[islandId].answers;
+  for(let i=0;i<isl.questions.length;i++){
+    const q = isl.questions[i];
+    const a = answers[i];
+    if(q.type==='open'){ if(!a || !a.done){ currentQIndex = i; break; } currentQIndex = i+1; continue; }
+    if(!a || !a.correctFinal){ currentQIndex = i; break; }
+    currentQIndex = i+1;
+  }
+  if(currentQIndex >= isl.questions.length) currentQIndex = isl.questions.length - 1;
+  document.getElementById('islandTitle').textContent = isl.icon + ' ' + isl.name;
+  document.getElementById('islandOverlay').classList.add('active');
   renderQuestion();
+}
+function closeIsland(){
+  document.getElementById('islandOverlay').classList.remove('active');
+  renderMap();
+}
+function getIsland(id){ return ISLANDS.find(i=>i.id===id); }
+
+function markIslandCompleteIfDone(isl){
+  const answers = state.islands[isl.id].answers;
+  const allDone = isl.questions.every((q,i)=>{
+    const a = answers[i];
+    if(q.type==='open') return a && a.done;
+    return a && a.correctFinal;
+  });
+  if(allDone && !state.islands[isl.id].completed){
+    state.islands[isl.id].completed = true;
+    saveState();
+    toast('¡Isla completada! 🏝️ Siguiente destino desbloqueado.');
+  }
 }
 
 function renderQuestion(){
-  answeredThisQ = false;
-  attempts = 0;
-  const id = currentModulo;
-  const total = quizOrder.length;
-  const qIdx = quizOrder[quizIndex];
-  const q = QUIZ[id][qIdx];
-  const m = MODULOS.find(x=>x.id===id);
+  const isl = getIsland(currentIslandId);
+  const q = isl.questions[currentQIndex];
+  const total = isl.questions.length;
+  document.getElementById('qCounter').textContent = `Pregunta ${currentQIndex+1} de ${total}`;
+  const card = document.getElementById('questionCard');
+  card.classList.remove('shake');
 
-  document.getElementById('quiz-counter').textContent = `Pregunta ${quizIndex+1}/${total}`;
-  document.getElementById('quiz-intentos').textContent = '';
-  document.getElementById('quiz-progress-fill').style.width = `${(quizIndex/total)*100}%`;
+  let html = `<div class="prompt">${q.prompt}</div>`;
 
-  const body = document.getElementById('quiz-body');
-  body.innerHTML = `
-    <div class="quiz-question">${q.q}</div>
-    <div id="options-wrap"></div>
-    <div class="feedback-note retry" id="fb-retry"></div>
-    <div class="feedback-note correct-fb" id="fb-correct"></div>
-    <div class="refresher-card" id="refresher">
-      <div class="rh">Repaso rápido</div>
-      <div class="rb" id="refresher-body"></div>
-    </div>
-  `;
-  const optWrap = document.getElementById('options-wrap');
-  const optOrder = shuffle(q.o.map((t,i)=>i));
-  optWrap.innerHTML = optOrder.map(oi=>`<button class="option-btn" data-oi="${oi}">${q.o[oi]}</button>`).join('');
-  optWrap.querySelectorAll('.option-btn').forEach(btn=>{
-    btn.onclick = ()=>handleAnswer(parseInt(btn.dataset.oi), q, btn, optWrap);
-  });
-  document.getElementById('quiz-continue-btn').classList.remove('show');
-}
-
-function handleAnswer(oi, q, btn, optWrap){
-  if(answeredThisQ) return;
-  const correct = oi === q.c;
-  attempts++;
-
-  if(correct){
-    answeredThisQ = true;
-    btn.classList.add('correct');
-    optWrap.querySelectorAll('.option-btn').forEach(b=>{ if(b!==btn) b.classList.add('dim'); });
-    const fb = document.getElementById('fb-correct');
-    fb.textContent = '¡Correcto! ' + q.e;
-    fb.classList.add('show');
-    if(attempts===1) firstTryCorrect.push(true);
-    document.getElementById('quiz-continue-btn').classList.add('show');
-    document.getElementById('quiz-continue-btn').style.background = MODULOS.find(x=>x.id===currentModulo).color;
-  } else {
-    btn.classList.add('wrong');
-    setTimeout(()=> btn.classList.remove('wrong'), 400);
-    if(attempts < 3){
-      const fb = document.getElementById('fb-retry');
-      fb.textContent = attempts===1 ? 'No es esa. Intentá de nuevo 🔎' : 'Casi… revisá las opciones otra vez.';
-      fb.classList.add('show');
-    } else if(attempts === 3){
-      const ref = document.getElementById('refresher');
-      const m = MODULOS.find(x=>x.id===currentModulo);
-      const cardGuess = STUDY[currentModulo][Math.min(Math.floor(Math.random()*STUDY[currentModulo].length), STUDY[currentModulo].length-1)];
-      document.getElementById('refresher-body').innerHTML = `<b>${cardGuess.h}</b><br>${cardGuess.html.replace(/<[^>]+>/g,' ').slice(0,180)}…`;
-      ref.classList.add('show');
-      document.getElementById('fb-retry').textContent = 'Tomate un momento para repasar y volvé a intentar.';
-    } else if(attempts >= 4){
-      answeredThisQ = true;
-      optWrap.querySelectorAll('.option-btn').forEach(b=>{
-        if(parseInt(b.dataset.oi)===q.c) b.classList.add('correct');
-        else b.classList.add('dim');
-      });
-      const fb = document.getElementById('fb-correct');
-      fb.textContent = 'La respuesta correcta era: "' + q.o[q.c] + '". ' + q.e;
-      fb.classList.add('show');
-      firstTryCorrect.push(false);
-      failedQuestions.push(q);
-      document.getElementById('quiz-continue-btn').classList.add('show');
-      document.getElementById('quiz-continue-btn').style.background = MODULOS.find(x=>x.id===currentModulo).color;
-    }
-    document.getElementById('quiz-intentos').textContent = `Intento ${Math.min(attempts,4)}/4`;
-  }
-}
-
-function nextQuestion(){
-  quizIndex++;
-  if(quizIndex >= quizOrder.length){
-    finishQuiz();
-  } else {
-    renderQuestion();
-  }
-}
-
-function finishQuiz(){
-  const total = quizOrder.length;
-  const correctCount = firstTryCorrect.filter(Boolean).length;
-  const nota = Math.round((correctCount/total)*100);
-  scores[currentModulo] = nota;
-  renderResults(nota, total, correctCount);
-  showView('view-results');
-}
-
-/* ===================== RESULTS ===================== */
-function renderResults(nota, total, correctCount){
-  const m = MODULOS.find(x=>x.id===currentModulo);
-  const circle = document.getElementById('gauge-circle');
-  const circumference = 427;
-  const offset = circumference - (nota/100)*circumference;
-  circle.setAttribute('stroke', m.color);
-  setTimeout(()=>{ circle.style.transition='stroke-dashoffset 1s ease'; circle.setAttribute('stroke-dashoffset', offset); }, 80);
-  document.getElementById('gauge-num').textContent = nota;
-  document.getElementById('gauge-label-modulo').textContent = m.nombre;
-
-  let fbText, fbColor;
-  if(nota>=90){fbText='¡Excelente trabajo, joven científico/a! 🔬'; fbColor='var(--good)';}
-  else if(nota>=70){fbText='¡Aprobado! Buen dominio del módulo.'; fbColor='var(--good)';}
-  else if(nota>=50){fbText='Vas bien, repasá un poco más.'; fbColor='var(--gold)';}
-  else {fbText='Repasá el módulo de estudio y volvé a intentar.'; fbColor='var(--bad)';}
-  const fb = document.getElementById('gauge-feedback');
-  fb.textContent = fbText;
-  fb.style.color = fbColor;
-
-  const breakdown = document.getElementById('breakdown-list');
-  breakdown.innerHTML = MODULOS.map(mm=>{
-    const s = scores[mm.id];
-    const pct = s===null ? 0 : s;
-    return `<div class="breakdown-row">
-      <div class="bname">${mm.nombre}</div>
-      <div class="breakdown-track"><div class="breakdown-fill" style="width:${pct}%; background:${mm.color}"></div></div>
-      <div class="breakdown-pct">${s===null ? '—' : s+'%'}</div>
-    </div>`;
-  }).join('');
-
-  const reviewLabel = document.getElementById('review-label');
-  const reviewList = document.getElementById('review-list');
-  if(failedQuestions.length){
-    reviewLabel.style.display = 'block';
-    reviewList.innerHTML = failedQuestions.map(q=>`
-      <div class="review-item">
-        <div class="rq">${q.q}</div>
-        <div class="ra">Respuesta correcta: ${q.o[q.c]}</div>
-        <div class="re">${q.e}</div>
+  if(q.type === 'mc'){
+    html += q.options.map((opt,i)=>`<button class="opt" data-i="${i}">${opt}</button>`).join('');
+  } else if(q.type === 'checklist'){
+    html += q.options.map((opt,i)=>`<button class="opt" data-i="${i}" data-multi="1">${opt.text}</button>`).join('');
+  } else if(q.type === 'classify'){
+    html += q.items.map((it,i)=>`
+      <div class="classify-row" data-i="${i}">
+        <span class="term">${it.text}</span>
+        <div class="classify-btns">
+          ${q.cats.map(c=>`<button data-cat="${c}" data-i="${i}">${c}</button>`).join('')}
+        </div>
       </div>`).join('');
-  } else {
-    reviewLabel.style.display = 'none';
-    reviewList.innerHTML = '';
+  } else if(q.type === 'open'){
+    const saved = (state.islands[currentIslandId].answers[currentQIndex] || {}).text || '';
+    html += `<textarea class="opentext" id="openInput" placeholder="${q.placeholder||''}">${saved}</textarea>`;
+  }
+
+  html += `<div class="feedback" id="feedback"></div>
+    <div class="actions">
+      <button class="btn-check" id="checkBtn">${q.type==='open' ? 'Guardar respuesta' : 'Verificar'}</button>
+      <button class="btn-next" id="nextBtn">Siguiente isla-punto ➜</button>
+    </div>`;
+
+  card.innerHTML = html;
+  wireQuestionEvents(q);
+}
+
+function wireQuestionEvents(q){
+  const checkBtn = document.getElementById('checkBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const feedback = document.getElementById('feedback');
+  let selected = null;
+  let selectedMulti = new Set();
+  let classifyChoices = {};
+
+  if(q.type === 'mc'){
+    document.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selected = parseInt(btn.dataset.i);
+      });
+    });
+  } else if(q.type === 'checklist'){
+    document.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const i = parseInt(btn.dataset.i);
+        if(selectedMulti.has(i)){ selectedMulti.delete(i); btn.classList.remove('selected'); }
+        else{ selectedMulti.add(i); btn.classList.add('selected'); }
+      });
+    });
+  } else if(q.type === 'classify'){
+    document.querySelectorAll('.classify-btns button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const i = parseInt(btn.dataset.i);
+        const cat = btn.dataset.cat;
+        classifyChoices[i] = cat;
+        const row = btn.closest('.classify-row');
+        row.querySelectorAll('button').forEach(b=>{ b.classList.remove('chosen-ok','chosen-bad'); });
+        btn.classList.add(cat === q.items[i].cat ? 'chosen-ok' : 'chosen-bad'); // provisional, real check on Verificar
+      });
+    });
+  }
+
+  checkBtn.addEventListener('click', ()=>{
+    if(q.type === 'open'){
+      const text = document.getElementById('openInput').value.trim();
+      saveAnswer({done:true, text});
+      feedback.className = 'feedback ok show';
+      feedback.textContent = '¡Respuesta guardada en tu bitácora de pirata! ✍️ Compártela con tu docente o encargado para revisión.';
+      checkBtn.style.display = 'none';
+      nextBtn.classList.add('show');
+      markIslandCompleteIfDone(getIsland(currentIslandId));
+      return;
+    }
+
+    let isCorrect = false;
+    let firstAttempt = !hasAttempted();
+
+    if(q.type === 'mc'){
+      if(selected === null){ flash('Selecciona una opción antes de verificar.'); return; }
+      isCorrect = (selected === q.correct);
+      document.querySelectorAll('.opt').forEach((b,i)=>{
+        b.disabled = isCorrect; // keep enabled to retry if wrong
+        if(i === q.correct && isCorrect) b.classList.add('correct');
+        if(i === selected && !isCorrect) b.classList.add('incorrect');
+      });
+    } else if(q.type === 'checklist'){
+      if(selectedMulti.size === 0){ flash('Selecciona al menos una opción.'); return; }
+      const correctSet = new Set(q.options.map((o,i)=>o.correct? i : null).filter(x=>x!==null));
+      isCorrect = correctSet.size === selectedMulti.size && [...correctSet].every(i=>selectedMulti.has(i));
+      document.querySelectorAll('.opt').forEach((b,i)=>{
+        if(isCorrect){
+          if(q.options[i].correct) b.classList.add('correct'); else b.classList.remove('selected');
+          b.disabled = true;
+        } else {
+          if(selectedMulti.has(i) && !q.options[i].correct) b.classList.add('incorrect');
+          if(!selectedMulti.has(i) && q.options[i].correct) b.classList.add('correct');
+        }
+      });
+    } else if(q.type === 'classify'){
+      const total = q.items.length;
+      let correctCount = 0;
+      let allAnswered = true;
+      q.items.forEach((it,i)=>{
+        if(!classifyChoices[i]) allAnswered = false;
+        if(classifyChoices[i] === it.cat) correctCount++;
+      });
+      if(!allAnswered){ flash('Clasifica todos los elementos antes de verificar.'); return; }
+      isCorrect = (correctCount === total);
+      document.querySelectorAll('.classify-row').forEach(row=>{
+        const i = parseInt(row.dataset.i);
+        row.querySelectorAll('button').forEach(b=>{
+          b.classList.remove('chosen-ok','chosen-bad');
+          if(b.dataset.cat === q.items[i].cat) b.classList.add('chosen-ok');
+          else if(b.dataset.cat === classifyChoices[i]) b.classList.add('chosen-bad');
+        });
+      });
+    }
+
+    if(isCorrect){
+      feedback.className = 'feedback ok show';
+      feedback.textContent = '¡Correcto, grumete! ⚓ ' + (firstAttempt ? '+10 Berries' : 'Isla superada.');
+      if(firstAttempt){ state.berries += 10; updateBerryDisplays(); }
+      saveAnswer({correctFinal:true, firstTry: firstAttempt});
+      checkBtn.style.display = 'none';
+      nextBtn.classList.add('show');
+      markIslandCompleteIfDone(getIsland(currentIslandId));
+    } else {
+      markAttempted();
+      feedback.className = 'feedback bad show';
+      feedback.textContent = 'Aún no, pirata. Revisa tus respuestas marcadas en rojo e inténtalo de nuevo. 🧭';
+      document.getElementById('questionCard').classList.add('shake');
+      setTimeout(()=>document.getElementById('questionCard').classList.remove('shake'), 400);
+    }
+  });
+
+  nextBtn.addEventListener('click', ()=>{
+    const isl = getIsland(currentIslandId);
+    if(currentQIndex < isl.questions.length - 1){
+      currentQIndex++;
+      renderQuestion();
+    } else {
+      closeIsland();
+    }
+  });
+
+  function flash(msg){
+    feedback.className = 'feedback bad show';
+    feedback.textContent = msg;
+  }
+  function hasAttempted(){
+    const a = state.islands[currentIslandId].answers[currentQIndex];
+    return !!(a && a.attempted);
+  }
+  function markAttempted(){
+    const a = state.islands[currentIslandId].answers[currentQIndex] || {};
+    a.attempted = true;
+    state.islands[currentIslandId].answers[currentQIndex] = a;
+    saveState();
+  }
+  function saveAnswer(patch){
+    const a = state.islands[currentIslandId].answers[currentQIndex] || {};
+    Object.assign(a, patch);
+    state.islands[currentIslandId].answers[currentQIndex] = a;
+    saveState();
   }
 }
 
-/* ===================== INIT ===================== */
-renderHome();
+/* ============================================================
+   INICIO
+   ============================================================ */
+updateBerryDisplays();
 </script>
 </body>
 </html>
